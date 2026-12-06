@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvează Prințesa!</title>
+<style>
+body{font-family:Arial;background:#1a1a2e;color:white;text-align:center;margin:0;padding:20px}
+.card{background:#16213e;border:3px solid #e94560;border-radius:20px;padding:20px;max-width:500px;margin:20px auto}
+button{background:#e94560;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:18px;margin:8px;cursor:pointer;width:90%}
+button:hover{background:#ff6b81}
+#hp{color:#ff4757;font-size:22px}
+#level{color:#feca57;font-size:20px}
+.monster{font-size:80px}
+</style>
+</head>
+<body>
+<h1>⚔️ SALVEAZĂ PRINȚESA! 👸</h1>
+<p>Prințesa a fost răpită de Dragon! Ești soldatul curajos!</p>
+<div class="card" id="game">
+<div id="level">Nivel 1 / 15</div>
+<div id="hp">❤️❤️❤️ Viață: 3</div>
+<div class="monster" id="emoji">👹</div>
+<h2 id="monsterName">Monstrul Pădurii</h2>
+<p id="question">Se încarcă...</p>
+<div id="answers"></div>
+<p id="msg"></p>
+</div>
+
+<script>
+const monsters = [
+{emoji:"👹", name:"Monstrul Pădurii", q:"Eu ___ la școală în fiecare zi. (to go)", a:["go","goes","going","goed"], c:0},
+{emoji:"👺", name:"Goblinul Rău", q:"Ea ___ o carte acum. (to read)", a:["read","reads","reading","readed"], c:1},
+{emoji:"👻", name:"Fantoma Castelului", q:"Ei ___ fotbal ieri. (to play)", a:["play","plays","played","playing"], c:2},
+{emoji:"🧟", name:"Zombi-ul Verbelor", q:"Tu ___ teme bune. (to do)", a:["do","does","did","doing"], c:0},
+{emoji:"🧛", name:"Vampirul", q:"El ___ apă în fiecare zi. (to drink)", a:["drink","drinks","drank","drunk"], c:1},
+{emoji:"🧌", name:"Troll-ul Podului", q:"Noi ___ la film mâine. (to go)", a:["go","will go","went","going"], c:1},
+{emoji:"🐺", name:"Lupul Fermecat", q:"Ea ___ deja temele. (to finish)", a:["finish","has finished","finishing","finishes"], c:1},
+{emoji:"🐍", name:"Șarpele Veninos", q:"Eu ___ un câine. (to have)", a:["has","have","having","had"], c:1},
+{emoji:"🦂", name:"Scorpionul", q:"Ei ___ acum. (to sleep)", a:["sleep","sleeps","are sleeping","slept"], c:2},
+{emoji:"🕷️", name:"Păianjenul Uriaș", q:"El ___ la școală ieri. (to be)", a:["is","was","are","were"], c:1},
+{emoji:"🦖", name:"Dinozaurul", q:"Eu ___ un măr acum. (to eat)", a:["eat","eats","am eating","eated"], c:2},
+{emoji:"👽", name:"Extraterestrul", q:"Ea ___ frumos. (to sing)", a:["sing","sings","sang","singing"], c:1},
+{emoji:"🤖", name:"Robotul Rău", q:"Noi ___ engleză. (to learn)", a:["learn","learns","learning","learned"], c:0},
+{emoji:"👿", name:"Demonul", q:"Tu ___ ieri la mine. (to come)", a:["come","comes","came","coming"], c:2},
+{emoji:"🐉", name:"DRAGONUL FINAL! 🐉", q:"Prințesa ___ salvată de tine! Alege verbul corect: Eu ___ prințesa! (to save)", a:["save","saves","will save","saved"], c:2},
+];
+let lvl=0, hp=3;
+function show(){
+ if(lvl>=15){document.getElementById("game").innerHTML="<h1>🎉 AI CÂȘTIGAT! 🎉</h1><p style='font-size:60px'>⚔️❤️👸</p><h2>Ai învins Dragonul și ai salvat Prințesa!</h2><p>V-ați întors împreună în oraș ca EROI!</p><button onclick='location.reload()'>JOACĂ DIN NOU</button>"; return;}
+ let m=monsters[lvl];
+ document.getElementById("level").innerText="Nivel "+(lvl+1)+" / 15";
+ document.getElementById("hp").innerText="❤️ Viață: "+hp+" | "+ "⭐".repeat(hp);
+ document.getElementById("emoji").innerText=m.emoji;
+ document.getElementById("monsterName").innerText=m.name;
+ document.getElementById("question").innerText=m.q;
+ document.getElementById("msg").innerText="";
+ let div=document.getElementById("answers"); div.innerHTML="";
+ m.a.forEach((ans,i)=>{
+  let b=document.createElement("button"); b.innerText=ans;
+  b.onclick=()=>{
+   if(i===m.c){document.getElementById("msg").innerText="✅ CORECT! Monstrul e învins!"; lvl++; setTimeout(show,1000);}
+   else{hp--; document.getElementById("msg").innerText="❌ Greșit! Monstrul te-a lovit! Mai ai "+hp+" vieți.";
+    if(hp<=0){document.getElementById("game").innerHTML="<h1>💀 AI PIERDUT...</h1><p>Monștrii au câștigat de data asta...</p><button onclick='location.reload()'>ÎNCEARCĂ DIN NOU, EROU!</button>";}
+    else setTimeout(show,1000);
+   }
+  };
+  div.appendChild(b);
+ });
+}
+show();
+</script>
+</body>
+</html>
